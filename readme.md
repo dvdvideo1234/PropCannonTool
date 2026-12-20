@@ -1,52 +1,101 @@
-# PropCannonTool
+# PropCannonTool for s&box
 
-![PropCannonTool][ref-screen]
+A port of [PropCannonTool](https://github.com/dvdvideo1234/PropCannonTool) (Garry's Mod, original by Lexi,
+GM13 port by dvd_video) to the official **Sandbox** game mode of s&box.
 
-[![][ref-ws-down]][ref-ws] [![][ref-ws-date]][ref-ws-updt]
+It is a Sandbox *addon* (`"Type": "addon"`, `"ParentPackage": "facepunch.sandbox"`). Sandbox addons can't
+ship a `Code/` folder, so the logic lives in `.csx` scripts under `Assets/`, the same way Facepunch's own
+DecalTool and the "Sandbox Game Addon" template do it.
 
-### Description
-The non-working ported prop cannon tool that that I fixed and ported to GM13. The original
-author is most likely being [`Lexi`][ref-lexi], but he has stopped the
-support for the prop cannon tool. I fixed it and improved it because I had so good memories with it!
+## Files
 
-### How to install
-Clone this repo in your addons folder or subscribe to it at the [workshop here][ref-ws].
+| File | GMod original | What it is |
+|---|---|---|
+| `Assets/propcannon/PropCannonTool.csx` | `stools/propcannon.lua` | The toolgun mode |
+| `Assets/propcannon/PropCannonEntity.csx` | `entities/gmod_propcannon` | The cannon component |
+| `Assets/propcannon/PropCannonBullet.csx` | `entities/cannon_prop` | The fired prop / explosive bullet |
+| `Assets/propcannon/PropCannonConfig.csx` | `autorun/pcannonlib.lua` | Server limits (convars) and helpers |
+| `Assets/propcannon/PropCannon.lang` | `resource/localization/*` | English, Bulgarian and Turkish text |
 
-### Bug reports
-If there is something wrong with the addon don't fix it but rather please inform me via the issue system!
+## Install / test
 
-### How to use
-Just weld it to a prop or spawn it on the map. When `Auto fire toggle` is active the cannon will
-shoot bullets continuously until it is stopped by the user. When `Single shot` is pressed, as
-the name suggests, the cannon will shoot one single bullet whenever it is ready to fire.
+1. Open the s&box editor, **Open Project** and pick `propcannon.sbproj`. It starts in
+   `scenes/testing_scene.scene` (the test map from Facepunch's *Sandbox Game Addon* template).
+   Or create a new project from that template and copy `Assets/propcannon` into it.
+2. Play. The tool is under **Building → Prop Cannon** in the toolgun menu.
+3. To publish, use the editor's publish window; the addon will target `facepunch.sandbox`.
 
-### Wire support
-This addon contains the prop cannon `gmod_propcannon` and the cannon bullet `cannon_prop`
-scripted entities. They are both controlled and can utilize wire inputs/outputs. The wire
-ports will check when they are connected. [If so][ref-iif], they will get validated. When
-the wire port value is not in the desired bounds or it is invalid, the internal setup
-values from the cannon will be used. For example, the valid value for the billet mass
-`fireMass` is positive, so negatives including `0` are considered invalid.
-```lua
-  local fireMass = PCannonLib.GetCase(wfireMass ~= nil and wfireMass > 0, wfireMass, self.fireMass)
-```
+## Controls
 
-### Custom bullet setup
-You can use the following keys to implement custom configuration for your bullet. This
-is often used by scripted bombs when the fire direction does not correspond to the local up direction.
-```lua
-  BULLET:Arm() -- The Arm() method is called when the class does not match the integrated bullet
-  BULLET.CannonNoArm = true -- Forces the cannon not to call the Arm() method when firing
-  BULLET.CannonAimAxis = Vector(1,0,0) -- Bullet forward local is used to calculate spawn angle
-  BULLET.CannonArmArgs = {1, nil, 2} -- Passes maximum of nine arguments as is to the Arm() method
-  BULLET.CannonEnAlign = true/false -- Enable or disable the bullet velocity alignment
-  BULLET.CannonVeAlign = 10 -- Overrides the server owner enabled bullet align magnitude
-```
+| Input | Action | GMod equivalent |
+|---|---|---|
+| Left click | Place a cannon (welded to a prop, frozen on the world). On an existing cannon: update its settings | Left click |
+| Shift + left click | Place a new cannon even when looking at one | – |
+| Right click on a cannon | Copy its settings into the tool | Right click on cannon |
+| Right click on a prop | Use its model as ammo | Right click |
+| Shift + right click on a prop | Use its model as the cannon model | SHIFT + right click |
+| Right click on the world | Clear the ammo entity (back to plain prop ammo) | Right click world |
+| R | Remove the cannon, or a bullet fired by a cannon | Reload |
 
-[ref-iif]: https://en.wikipedia.org/wiki/If_and_only_if
-[ref-screen]: https://raw.githubusercontent.com/dvdvideo1234/PropCannonTool/master/data/propcannon/tools/pictures/screenshot.jpg
-[ref-lexi]: https://github.com/Lexicality
-[ref-ws-down]: https://img.shields.io/steam/downloads/286474801
-[ref-ws]: https://steamcommunity.com/sharedfiles/filedetails/?id=286474801
-[ref-ws-date]: https://img.shields.io/steam/update-date/286474801
-[ref-ws-updt]: https://steamcommunity.com/sharedfiles/filedetails/changelog/286474801
+The cannon's **Autofire toggle** and **Single shot** are `ClientInput` bindings (any key or key combo),
+replacing the numpad keys. They work for the cannon's creator without a seat, and for a seated driver
+when the cannon is part of a contraption with a chair.
+
+## Settings
+
+Everything from the GMod control panel is there: force, fire delay, recoil, fire direction (local vector),
+spread X / Y, firing effect (any `.prefab`, default muzzle flash), ammo model (a `.vmdl` path or cloud ident typed in, or picked with right click),
+ammo mass, bullet lifetime, explosive on/off, explosive power and radius, axis size.
+
+New: **Ammo prefab** lets you fire any `.prefab` (for example a scripted entity's prefab) instead of a plain prop.
+
+All cannon settings can also be edited later from the Inspector, since they are `ClientEditable`.
+
+### Limits (replaces `propcannon_max*` convars)
+
+Sandbox addon scripts can't declare ConVars (a script with `[ConVar]` stops every script loading),
+so the limits are constants at the top of `PropCannonConfig.csx`: max cannons per player (10),
+recoil (1), fire delay (50), bullet lifetime (30), explosive power (200) and radius (500),
+bullet mass (50000), fire force (500000) and velocity alignment (0 = off). Edit them there.
+
+## Wiring (replaces Wiremod ports)
+
+Sandbox has its own wire system (signals). Ports on the cannon:
+
+* Inputs: `FireOnce` (pulse), `AutoFire` (held on = keep firing), and number inputs `FireForce`,
+  `FireDelay`, `FireMass`, `KillDelay`, `RecoilAmount`, `ExplosivePower`, `ExplosiveRadius`.
+  A number input overrides the setting while it is above 0, like the GMod "valid value" rule.
+* Outputs: `ReadyToFire` (on/off), `Fired` (pulse), `AutoFiring` (on/off).
+* Each bullet has an `Explode` input.
+
+Not ported, because Sandbox signals only carry on/off and numbers: the string inputs
+(`FireEffect`, `FireModel`, `FireClass`), the `FireDirection` vector input and the `LastBullet` entity output.
+In GMod a wire impulse on `AutoFire` toggled it; here it is on while the wire is on.
+
+## Custom ammo (replaces `BULLET.Cannon*` keys)
+
+Put a `PropCannonAmmoSettings` component on your entity's prefab:
+
+| Property | GMod key |
+|---|---|
+| `AimAxis` | `BULLET.CannonAimAxis` |
+| `EnableAlign` | `BULLET.CannonEnAlign` |
+| `AlignOverride` | `BULLET.CannonVeAlign` |
+
+`BULLET:Arm(...)`, `CannonNoArm` and `CannonArmArgs` are not ported: scripts can't declare their own
+interfaces, so there is no arming hook. A prefab can arm itself in its own `OnStart`.
+
+## Known differences / not yet tested in game
+
+* Addon scripts are limited. Tested in the editor: `[ConVar]` and `[Alias]` stop **all** scripts loading,
+  and `EntityPlacementTool<T>`, script interfaces, `IDamageable`, `ICollisionListener`, tuples, `Math.*`
+  and `try/catch` make a script silently not load. None of these are used. Contact is detected by polling
+  `Rigidbody.GetTouching`, damage through `Prop.OnPropTakeDamage` / `OnPropBreak`.
+* Scripts must not be under `Assets/tools/`.
+* Default models are s&box ones (oil drum cannon, watermelon ammo). HL2/GMod models can be used through
+  mounts if the player has those games.
+* The velocity alignment torque (`propcannon.bualgnvelcty`) is a direct port and may need re-tuning for
+  s&box physics. It is off by default, as in GMod.
+* No duplicator code is needed: the Sandbox duplicator and saves store the component's properties.
+* `ResourceLibrary` is unavailable to scripts at run time, so prefabs are loaded with `GameObject.GetPrefab`.
+* The Sandbox resource picker can't list models (its cloud search asks for `type:vmdl`, but cloud models are `type:model`), so model fields are plain text boxes. Pick models with right click / Shift + right click.

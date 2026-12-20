@@ -1,0 +1,278 @@
+{
+  "@prefix": "propcannon",
+  "name": {
+    "en": "Prop Cannon",
+    "bg": "Оръдие за предмети",
+    "tr": "Nesne Topu"
+  },
+  "entity": {
+    "en": "Prop Cannon",
+    "bg": "Оръдие за предмети",
+    "tr": "Nesne Topu"
+  },
+  "bullet": {
+    "en": "Prop Cannon Projectile",
+    "bg": "Снаряд от оръдие за предмети",
+    "tr": "Nesne Topu Mermisi"
+  },
+  "undo": {
+    "en": "Prop Cannon",
+    "bg": "Оръдие за предмети",
+    "tr": "Nesne Topu"
+  },
+  "hint.description": {
+    "en": "A movable cannon that can fire props",
+    "bg": "Подвижно оръдие което може да изстрелва предмети",
+    "tr": "Nesneleri ateşleyebilen hareketli bir top"
+  },
+  "hint.place": {
+    "en": "Create a cannon. Welds to the prop that is hit",
+    "bg": "Създава оръдие. Заварява се към удареният предмет",
+    "tr": "Bir top oluşturur. Vurulan nesneye kaynak yapar"
+  },
+  "hint.pick_ammo": {
+    "en": "Use prop model as ammo. Hit world to clear the ammo prefab",
+    "bg": "Използвайте модела на предмета като боеприпас. Ударете света за да изчистите префаба",
+    "tr": "Cephane olarak nesne modelini kullanın. Prefabı temizlemek için dünyaya basın"
+  },
+  "hint.pick_cannon": {
+    "en": "Use prop model as cannon model",
+    "bg": "Използвайте модела на предмета като модел на оръдието",
+    "tr": "Nesne modelini top modeli olarak kullanın"
+  },
+  "hint.remove": {
+    "en": "Remove the cannon or its bullet",
+    "bg": "Премахва оръдието или снаряда му",
+    "tr": "Topu veya mermisini kaldırır"
+  },
+  "group.cannon": {
+    "en": "Cannon",
+    "bg": "Оръдие",
+    "tr": "Top"
+  },
+  "group.firing": {
+    "en": "Firing",
+    "bg": "Изстрелване",
+    "tr": "Ateşleme"
+  },
+  "group.ammo": {
+    "en": "Ammunition",
+    "bg": "Боеприпаси",
+    "tr": "Cephane"
+  },
+  "group.explosive": {
+    "en": "Explosive",
+    "bg": "Взрив",
+    "tr": "Patlayıcı"
+  },
+  "setting.cannon_model": {
+    "en": "Cannon model",
+    "bg": "Модел на оръдието",
+    "tr": "Top modeli"
+  },
+  "setting.cannon_model.description": {
+    "en": "Model path or cloud ident of the cannon. Easiest: Shift + right click a prop with the tool",
+    "bg": "Път към модела или облачен идентификатор на оръдието. Най-лесно: Shift + десен бутон върху предмет с инструмента",
+    "tr": "Topun model yolu veya bulut kimliği. En kolayı: araçla bir nesneye Shift + sağ tıklayın"
+  },
+  "setting.axis_size": {
+    "en": "Axis size",
+    "bg": "Размер на координатната система",
+    "tr": "Eksen boyutu"
+  },
+  "setting.axis_size.description": {
+    "en": "Controls the size of the drawn cannon coordinate system",
+    "bg": "Контролира размера на начертаната координатна система на оръдието",
+    "tr": "Gösterilen top koordinat sisteminin boyutunu kontrol eder"
+  },
+  "setting.force": {
+    "en": "Force",
+    "bg": "Сила",
+    "tr": "Güç"
+  },
+  "setting.force.description": {
+    "en": "How much force the cannon fires with",
+    "bg": "С каква сила изстрелва оръдието",
+    "tr": "Topun ne kadar güçlü ateş ettiği"
+  },
+  "setting.delay": {
+    "en": "Fire delay",
+    "bg": "Забавяне на изстрелването",
+    "tr": "Ateş gecikmesi"
+  },
+  "setting.delay.description": {
+    "en": "How many seconds after firing before the cannon can fire again",
+    "bg": "След колко секунди на изстрелването оръдието може да изстрелва отново",
+    "tr": "Topun tekrar ateşlenebilmesi için kaç saniye geçmeli"
+  },
+  "setting.recoil": {
+    "en": "Recoil",
+    "bg": "Откат",
+    "tr": "Geri tepme"
+  },
+  "setting.recoil.description": {
+    "en": "How much larger the recoil force is compared to the fire force",
+    "bg": "Колко по-голяма е силата на откат спрямо силата на изстрелване",
+    "tr": "Geri tepme kuvvetinin ateş gücüne göre ne kadar büyük olduğu"
+  },
+  "setting.direction": {
+    "en": "Fire direction",
+    "bg": "Посока на изстрелване",
+    "tr": "Ateş yönü"
+  },
+  "setting.direction.description": {
+    "en": "The local direction that the bullet follows",
+    "bg": "Локалната посока която следва снарядът",
+    "tr": "Merminin izlediği yerel yön"
+  },
+  "setting.spread_x": {
+    "en": "Ammo spread X",
+    "bg": "Разпръскване по X на боеприпаса",
+    "tr": "Cephane yayılımı X"
+  },
+  "setting.spread_x.description": {
+    "en": "Angle boundaries spread to randomize fire direction for X",
+    "bg": "Разпръскващи ъглови граници за случайна посоката на изстрелване по X",
+    "tr": "X için ateş yönünü randomize etmek için yayılan açı sınırları"
+  },
+  "setting.spread_y": {
+    "en": "Ammo spread Y",
+    "bg": "Разпръскване по Y на боеприпаса",
+    "tr": "Cephane yayılımı Y"
+  },
+  "setting.spread_y.description": {
+    "en": "Angle boundaries spread to randomize fire direction for Y",
+    "bg": "Разпръскващи ъглови граници за случайна посоката на изстрелване по Y",
+    "tr": "Y için ateş yönünü randomize etmek için yayılan açı sınırları"
+  },
+  "setting.effect": {
+    "en": "Firing effect",
+    "bg": "Ефект при изстрелване",
+    "tr": "Ateş efekti"
+  },
+  "setting.effect.description": {
+    "en": "The effect to play when the cannon fires",
+    "bg": "Ефектът който се възпроизвежда когато оръдието изстрелва",
+    "tr": "Top ateşlendiğinde gösterilen efekt"
+  },
+  "setting.ammo_model": {
+    "en": "Ammunition model",
+    "bg": "Модел на боеприпаса",
+    "tr": "Cephane modeli"
+  },
+  "setting.ammo_model.description": {
+    "en": "Model path or cloud ident of the ammunition. Easiest: right click a prop with the tool",
+    "bg": "Път към модела или облачен идентификатор на боеприпаса. Най-лесно: десен бутон върху предмет с инструмента",
+    "tr": "Cephanenin model yolu veya bulut kimliği. En kolayı: araçla bir nesneye sağ tıklayın"
+  },
+  "setting.ammo_mass": {
+    "en": "Ammo mass",
+    "bg": "Маса на боеприпаса",
+    "tr": "Cephane kütlesi"
+  },
+  "setting.ammo_mass.description": {
+    "en": "How much does the bullet weight. Zero to use model original",
+    "bg": "Колко тежи куршумът. Нула за използване на оригиналния модел",
+    "tr": "Mermi ağırlığının ne kadar olduğu. Model orijinalini kullanmak için sıfır kullanın"
+  },
+  "setting.kill_delay": {
+    "en": "Prop lifetime",
+    "bg": "Време на съществуване на предмета",
+    "tr": "Nesne ömrü"
+  },
+  "setting.kill_delay.description": {
+    "en": "How many seconds each prop will exist for after being fired (0 to last forever)",
+    "bg": "Колко секунди всеки предмет ще съществува след изстрелването (0 за да продължи завинаги)",
+    "tr": "Her bir nesne ateşlendikten sonra kaç saniye boyunca var olacak (0 sonsuza kadar sürecek)"
+  },
+  "setting.explosive": {
+    "en": "Explode ammunition on contact",
+    "bg": "Избухват ли боеприпасите при удар",
+    "tr": "Temas halinde cephaneyi patlat"
+  },
+  "setting.explosive.description": {
+    "en": "Should the fired props explode when they hit something",
+    "bg": "Да избухват ли изстреляните предмети когато ударят нещо",
+    "tr": "Ateşlenen nesneler bir şeye çarptıklarında patlasın mı?"
+  },
+  "setting.explosive_power": {
+    "en": "Explosive power",
+    "bg": "Взривна мощ",
+    "tr": "Patlayıcı güç"
+  },
+  "setting.explosive_power.description": {
+    "en": "If the prop is set to explode how much damage does it do",
+    "bg": "Ако предметът е настроен да се взриви колко щети нанася",
+    "tr": "Nesne patlayacak şekilde ayarlanmışsa ne kadar hasar vereceği"
+  },
+  "setting.explosive_radius": {
+    "en": "Explosive radius",
+    "bg": "Взривен радиус",
+    "tr": "Patlama yarıçapı"
+  },
+  "setting.explosive_radius.description": {
+    "en": "If the prop is set to explode, how big the explosion should be",
+    "bg": "Ако предметът е настроен да се взриви какъв трябва да бъде обхватът на взрива",
+    "tr": "Nesne patlayacak şekilde ayarlanmışsa, patlamanın ne kadar büyük olması gerektiği"
+  },
+  "setting.autofire": {
+    "en": "Autofire toggle",
+    "bg": "Автоматично изстрелване",
+    "tr": "Otomatik ateşleme"
+  },
+  "setting.autofire.description": {
+    "en": "The button that toggles the cannon autofire",
+    "bg": "Бутонът който включва и изключва автоматичното изстрелване",
+    "tr": "Topun otomatik ateşlemesini açıp kapatan tuş"
+  },
+  "setting.fireonce": {
+    "en": "Single shot",
+    "bg": "Единичен изстрел",
+    "tr": "Tek Atış"
+  },
+  "setting.fireonce.description": {
+    "en": "The button that performs a single shot when pressed",
+    "bg": "Бутонът за единичен изстрел при натискане",
+    "tr": "Basıldığında tek bir atış yapan tuş"
+  },
+  "signal.ready": {
+    "en": "Ready to fire",
+    "bg": "Готово за стрелба",
+    "tr": "Ateşe hazır"
+  },
+  "signal.fired": {
+    "en": "Fired",
+    "bg": "Изстреля",
+    "tr": "Ateşlendi"
+  },
+  "signal.autofiring": {
+    "en": "Auto firing",
+    "bg": "Автоматична стрелба",
+    "tr": "Otomatik ateşliyor"
+  },
+  "signal.fireonce": {
+    "en": "Fire once",
+    "bg": "Изстреляй веднъж",
+    "tr": "Bir kez ateşle"
+  },
+  "signal.autofire": {
+    "en": "Auto fire",
+    "bg": "Автоматична стрелба",
+    "tr": "Otomatik ateş"
+  },
+  "signal.explode": {
+    "en": "Explode",
+    "bg": "Взриви",
+    "tr": "Patlat"
+  },
+  "setting.ammo_prefab": {
+    "en": "Ammunition prefab",
+    "bg": "Префаб за боеприпас",
+    "tr": "Cephane prefabı"
+  },
+  "setting.ammo_prefab.description": {
+    "en": "Optional prefab fired instead of the ammunition model",
+    "bg": "Незадължителен префаб който се изстрелва вместо модела на боеприпаса",
+    "tr": "Cephane modeli yerine ateşlenen isteğe bağlı prefab"
+  }
+}

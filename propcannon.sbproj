@@ -1,0 +1,17 @@
+{
+  "Title": "Prop Cannon",
+  "Type": "addon",
+  "Org": "local",
+  "Ident": "propcannon",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": null,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": null,
+  "IsStandaloneOnly": false,
+  "Metadata": {
+    "ParentPackage": "facepunch.sandbox",
+    "StartupScene": "scenes/testing_scene.scene"
+  }
+}
