@@ -13,6 +13,11 @@ public class PropCannonBodyDefinition : GameResource
 	[Property] public Model Model { get; set; }
 	[Property] public string Title { get; set; }
 	[Property] public string Description { get; set; }
+
+	/// <summary>
+	/// The grid's picture: the model itself.
+	/// </summary>
+	public override Bitmap RenderThumbnail( ThumbnailOptions options ) => Model?.RenderThumbnail( options );
 }
 
 /// <summary>
@@ -24,4 +29,9 @@ public class PropCannonAmmoDefinition : GameResource
 	[Property] public Model Model { get; set; }
 	[Property] public string Title { get; set; }
 	[Property] public string Description { get; set; }
+
+	/// <summary>
+	/// The grid's picture: the model itself.
+	/// </summary>
+	public override Bitmap RenderThumbnail( ThumbnailOptions options ) => Model?.RenderThumbnail( options );
 }
