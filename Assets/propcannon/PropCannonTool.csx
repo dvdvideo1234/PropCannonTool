@@ -99,8 +99,8 @@ public sealed class PropCannonTool : ToolMode
 
 	static PropCannonEntity FindCannon( GameObject go ) => go.IsValid() ? go.GetComponentInParent<PropCannonEntity>( true ) : null;
 
-	// The grid choices last frame. Picking a new one in a grid clears the custom model,
-	// so the grid choice is used.
+	// The grid choices last frame. Picking a new one in a grid clears the custom model
+	// (and for ammo the prefab), so the grid choice is used.
 	string _lastCannonBody, _lastAmmoBody;
 
 	void ClearCustomOnGridPick()
@@ -110,7 +110,11 @@ public sealed class PropCannonTool : ToolMode
 		AmmoBody = PropCannonConfig.ValidDefinition( AmmoBody, ".pcammo", PropCannonConfig.DefaultAmmo );
 
 		if ( _lastCannonBody is not null && _lastCannonBody != CannonBody ) CannonModel = "";
-		if ( _lastAmmoBody is not null && _lastAmmoBody != AmmoBody ) AmmoModel = "";
+		if ( _lastAmmoBody is not null && _lastAmmoBody != AmmoBody )
+		{
+			AmmoModel = "";
+			AmmoPrefab = null;
+		}
 		_lastCannonBody = CannonBody;
 		_lastAmmoBody = AmmoBody;
 	}

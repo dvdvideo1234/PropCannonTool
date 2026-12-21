@@ -416,6 +416,11 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 		if ( !effect.IsValid() ) return;
 
 		effect.NetworkMode = NetworkMode.Never;
+
+		// Play once: effects made for other things (like the balloon pop) can loop
+		foreach ( var emitter in effect.GetComponentsInChildren<ParticleEmitter>( true ) )
+			emitter.Loop = false;
+
 		effect.Enabled = true;
 
 		// Some effects (like the balloon pop) loop forever and are normally removed by their
