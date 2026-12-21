@@ -2,7 +2,7 @@
 
 ![PropCannonTool][ref-screen]
 
-[![][ref-ws-down]][ref-ws] [![][ref-ws-date]][ref-ws-updt]
+[![][ref-ws-view]][ref-workshop] [![][ref-ws-down]][ref-workshop] [![][ref-ws-date]][ref-ws-updt]
 
 A port of [PropCannonTool](https://github.com/dvdvideo1234/PropCannonTool) (Garry's Mod, original by Lexi,
 GM13 port by dvd_video) to the official **Sandbox** game mode of s&box.
@@ -108,8 +108,9 @@ interfaces, so there is no arming hook. A prefab can arm itself in its own `OnSt
 * `ResourceLibrary` is unavailable to scripts at run time, so prefabs are loaded with `GameObject.GetPrefab`.
 * The Sandbox resource picker can't list models (its cloud search asks for `type:vmdl`, but cloud models are `type:model`), so model fields are plain text boxes. Pick models with right click / Shift + right click.
 
+[ref-workshop]: https://steamcommunity.com/sharedfiles/filedetails/?id=3860402557
+[ref-ws-view]: https://img.shields.io/steam/views/3860402557
 [ref-ws-down]: https://img.shields.io/steam/downloads/3860402557
-[ref-ws]: https://steamcommunity.com/sharedfiles/filedetails/?id=3860402557
 [ref-ws-date]: https://img.shields.io/steam/update-date/3860402557
 [ref-ws-updt]: https://steamcommunity.com/sharedfiles/filedetails/changelog/3860402557
 [ref-screen]: https://raw.githubusercontent.com/dvdvideo1234/PropCannonTool/refs/heads/S%26Box/tools/pictures/screenshot.jpg

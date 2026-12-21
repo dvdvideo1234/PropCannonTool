@@ -1,12 +1,14 @@
+[img=https://i.imgur.com/2txEPIN.gif][/img]
+
 This page uses [url=https://steamcommunity.com/comment/Guide/formattinghelp]steam formatting[/url].
 
 [h1] Description [/h1]
-This addon can give you the ability to have your own movable cannon that fires props.
-It is a port of the Garry's Mod Prop Cannon Tool to the s&box Sandbox game.
+This addon lets you use your own movable cannon that fires props.
+It ports the Garry's Mod Prop Cannon Tool to the S&Box Sandbox game.
 
 [h1] Feature List [/h1]
 [list]
- [*] Supports and controlled by wire (Sandbox signals)
+ [*] Supports and is controlled by wire (Sandbox signals)
  [*] Both shooting modes have dedicated key binds (numpad keys work too)
  [*] Connected wire inputs override internal values while above zero
  [*] Pick the cannon and ammo model from a list with pictures
@@ -22,7 +24,7 @@ It is a port of the Garry's Mod Prop Cannon Tool to the s&box Sandbox game.
  [*] English, Bulgarian and Turkish translations
 [/list]
 
-For detailed manual, please refer to readme file below!
+For a detailed manual, please refer to the readme file below!
 
 Readme: https://github.com/dvdvideo1234/PropCannonTool/blob/S%26Box/readme.md
 
@@ -30,10 +32,10 @@ Git repository: https://github.com/dvdvideo1234/PropCannonTool/tree/S%26Box
 
 Report errors to: https://github.com/dvdvideo1234/PropCannonTool/issues
 
-Reuploading and source stealing will not be tolerated !
+Reuploading and source stealing will not be tolerated!
 Please respect the original author for creating this addon
-Credit for porting this to s&box goes to me !
-Selling it is also out of option, as the open source suggests !
+Credit for porting this to s&box goes to me!
+Selling it is also out of the question, as the open source suggests!
 
 If you want to support me and you like what I do:
 
