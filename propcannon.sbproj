@@ -1,17 +1,21 @@
 {
   "Title": "Prop Cannon",
   "Type": "addon",
-  "Org": "local",
+  "Org": "ddobromirov",
+  "OrgTitle": null,
   "Ident": "propcannon",
   "Schema": 1,
   "IncludeSourceFiles": false,
   "Resources": "propcannon/*.csx\npropcannon/*.lang\npropcannon/cannons/*.pccannon\npropcannon/ammo/*.pcammo",
+  "PublishUsedAssetsOnly": true,
   "PackageReferences": [],
   "EditorReferences": null,
   "Mounts": null,
   "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": false
+  },
   "Metadata": {
-    "ParentPackage": "facepunch.sandbox",
-    "StartupScene": "scenes/testing_scene.scene"
+    "ParentPackage": "facepunch.sandbox"
   }
 }
