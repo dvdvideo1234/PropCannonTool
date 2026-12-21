@@ -16,8 +16,11 @@ public sealed class PropCannonTool : ToolMode
 	// Same names and types as the entity's ClientEditable properties, so the base class
 	// copies them across on place, update and copy.
 
+	[Property, ResourceSelect( Extension = "pccannon" ), Title( "#propcannon.setting.cannon_body" ), Description( "#propcannon.setting.cannon_body.description" ), Group( "#propcannon.group.cannon" ), Order( -1 )]
+	public string CannonBody { get; set; } = "propcannon/cannons/oildrum.pccannon";
+
 	[Property, Title( "#propcannon.setting.cannon_model" ), Description( "#propcannon.setting.cannon_model.description" ), Group( "#propcannon.group.cannon" ), Order( -1 )]
-	public string CannonModel { get; set; } = "models/sbox/warehouse/oil_drums/oil_drum_a.vmdl";
+	public string CannonModel { get; set; } = "";
 
 	/// <summary>
 	/// Length of the drawn fire direction axis. Zero hides it. GMod: axis_size.
@@ -46,8 +49,11 @@ public sealed class PropCannonTool : ToolMode
 	[Property, ResourceSelect( Extension = "prefab", Popup = true ), Title( "#propcannon.setting.effect" ), Description( "#propcannon.setting.effect.description" ), Group( "#propcannon.group.firing" ), Order( 0 )]
 	public string FireEffect { get; set; } = "prefabs/weapon_effects/shotgun_muzzleflash.prefab";
 
+	[Property, ResourceSelect( Extension = "pcammo" ), Title( "#propcannon.setting.ammo_body" ), Description( "#propcannon.setting.ammo_body.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
+	public string AmmoBody { get; set; } = "propcannon/ammo/watermelon.pcammo";
+
 	[Property, Title( "#propcannon.setting.ammo_model" ), Description( "#propcannon.setting.ammo_model.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
-	public string AmmoModel { get; set; } = "models/sbox/home/watermelon/watermelon.vmdl";
+	public string AmmoModel { get; set; } = "";
 
 	[Property, ResourceSelect( Extension = "prefab", Popup = true ), Title( "#propcannon.setting.ammo_prefab" ), Description( "#propcannon.setting.ammo_prefab.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
 	public string AmmoPrefab { get; set; }
@@ -93,8 +99,26 @@ public sealed class PropCannonTool : ToolMode
 
 	static PropCannonEntity FindCannon( GameObject go ) => go.IsValid() ? go.GetComponentInParent<PropCannonEntity>( true ) : null;
 
+	// The grid choices last frame. Picking a new one in a grid clears the custom model,
+	// so the grid choice is used.
+	string _lastCannonBody, _lastAmmoBody;
+
+	void ClearCustomOnGridPick()
+	{
+		// Settings saved by older versions can point at Thruster files
+		CannonBody = PropCannonConfig.ValidDefinition( CannonBody, ".pccannon", PropCannonConfig.DefaultBody );
+		AmmoBody = PropCannonConfig.ValidDefinition( AmmoBody, ".pcammo", PropCannonConfig.DefaultAmmo );
+
+		if ( _lastCannonBody is not null && _lastCannonBody != CannonBody ) CannonModel = "";
+		if ( _lastAmmoBody is not null && _lastAmmoBody != AmmoBody ) AmmoModel = "";
+		_lastCannonBody = CannonBody;
+		_lastAmmoBody = AmmoBody;
+	}
+
 	public override void OnControl()
 	{
+		ClearCustomOnGridPick();
+
 		var point = TraceSelect();
 		_hovered = Input.Down( "run" ) ? null : FindCannon( point.GameObject );
 
@@ -120,7 +144,7 @@ public sealed class PropCannonTool : ToolMode
 		var model = GetPreviewModel();
 		if ( model is null ) return;
 
-		Spawn( select, CannonModel, GetPlacementTransform( select, model ), WriteConfiguration<PropCannonEntity>(), Input.Down( "run" ) );
+		Spawn( select, CannonBody, CannonModel, GetPlacementTransform( select, model ), WriteConfiguration<PropCannonEntity>(), Input.Down( "run" ) );
 		ShootEffects( select );
 	}
 
@@ -136,7 +160,7 @@ public sealed class PropCannonTool : ToolMode
 	}
 
 	[Rpc.Host( NetFlags.OwnerOnly )]
-	public void Spawn( SelectionPoint point, string cannonModel, Transform tx, string configuration, bool forceNew )
+	public void Spawn( SelectionPoint point, string cannonBody, string cannonModel, Transform tx, string configuration, bool forceNew )
 	{
 		if ( !point.IsValid() || point.IsPlayer || !CanTarget( point ) ) return;
 
@@ -156,15 +180,15 @@ public sealed class PropCannonTool : ToolMode
 		var caller = Rpc.Caller;
 		if ( !UnderCannonLimit( caller ) ) return;
 
-		_ = SpawnNew( point, cannonModel, tx, configuration );
+		_ = SpawnNew( point, cannonBody, cannonModel, tx, configuration );
 	}
 
 	/// <summary>
 	/// Host side: loads the model (it may come from the cloud) and builds the cannon.
 	/// </summary>
-	async Task SpawnNew( SelectionPoint point, string cannonModel, Transform tx, string configuration )
+	async Task SpawnNew( SelectionPoint point, string cannonBody, string cannonModel, Transform tx, string configuration )
 	{
-		var model = await PropCannonConfig.LoadModelAsync( cannonModel );
+		var model = await PropCannonConfig.ResolveBodyModelAsync( cannonBody, cannonModel );
 		if ( model is null || !point.IsValid() ) return;
 
 		var go = new GameObject( false, "prop_cannon" );
@@ -245,6 +269,10 @@ public sealed class PropCannonTool : ToolMode
 		var model = cannon.GetComponent<Prop>()?.Model;
 		if ( model is not null ) CannonModel = ModelPath( model );
 		CopyConfiguration( cannon );
+
+		// A copy isn't a grid pick, so keep the copied custom models
+		_lastCannonBody = CannonBody;
+		_lastAmmoBody = AmmoBody;
 
 		var select = TraceSelect();
 		if ( select.IsValid() ) ShootEffects( select );
@@ -331,20 +359,21 @@ public sealed class PropCannonTool : ToolMode
 
 	Model GetPreviewModel()
 	{
-		if ( _previewPath != CannonModel )
+		var key = CannonBody + "|" + CannonModel;
+		if ( _previewPath != key )
 		{
-			_previewPath = CannonModel;
+			_previewPath = key;
 			_previewModel = null;
-			_ = LoadPreview( CannonModel );
+			_ = LoadPreview( key, CannonBody, CannonModel );
 		}
 
 		return _previewModel;
 	}
 
-	async Task LoadPreview( string path )
+	async Task LoadPreview( string key, string body, string custom )
 	{
-		var model = await PropCannonConfig.LoadModelAsync( path );
-		if ( _previewPath == path ) _previewModel = model;
+		var model = await PropCannonConfig.ResolveBodyModelAsync( body, custom );
+		if ( _previewPath == key ) _previewModel = model;
 	}
 
 	void DrawPlacementPreview( SelectionPoint select )

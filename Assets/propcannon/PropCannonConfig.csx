@@ -24,6 +24,12 @@ public sealed class PropCannonConfig
 	/// <summary>Multiplier for turning bullets to follow their velocity. 0 disables it.</summary>
 	public const float AlignVelocity = 0f;
 
+	/// <summary>Cannon body used when the chosen one can't be read.</summary>
+	public const string DefaultBody = "propcannon/cannons/oildrum.pccannon";
+
+	/// <summary>Ammunition used when the chosen one can't be read.</summary>
+	public const string DefaultAmmo = "propcannon/ammo/watermelon.pcammo";
+
 	/// <summary>Fraction of the bounding radius used to place the bullet outside the cannon.</summary>
 	public const float RadiusMargin = 0.6f;
 
@@ -44,6 +50,95 @@ public sealed class PropCannonConfig
 		var cloud = await Cloud.Load<Model>( path );
 		if ( cloud is null || cloud.IsError ) return null;
 		return cloud;
+	}
+
+	/// <summary>
+	/// Reads the model out of one of our .pccannon / .pcammo files.
+	/// </summary>
+	/// <remarks>
+	/// Scripts can declare these resource types (so the editor and the grids know them), but the
+	/// game loads resource files before scripts compile, so GameResource.Load returns nothing.
+	/// Reading the file as JSON works.
+	/// </remarks>
+	public static Model LoadDefinitionModel( string path )
+	{
+		if ( string.IsNullOrWhiteSpace( path ) ) return null;
+		if ( !FileSystem.Mounted.FileExists( path ) ) return null;
+
+		var text = FileSystem.Mounted.ReadAllText( path );
+		if ( string.IsNullOrEmpty( text ) ) return null;
+
+		var json = Json.ParseToJsonObject( text );
+		if ( json is null ) return null;
+
+		var node = json["Model"];
+		if ( node is null ) return null;
+
+		var modelPath = node.ToString();
+		if ( string.IsNullOrWhiteSpace( modelPath ) ) return null;
+
+		var model = Model.Load( modelPath );
+		if ( model is null || model.IsError ) return null;
+		return model;
+	}
+
+	/// <summary>
+	/// The model of a cannon body file (.pccannon).
+	/// </summary>
+	public static Model LoadBodyModel( string path )
+	{
+		var model = LoadDefinitionModel( path );
+		if ( model is null ) model = LoadDefinitionModel( DefaultBody );
+		return model;
+	}
+
+	/// <summary>
+	/// The model of an ammunition file (.pcammo).
+	/// </summary>
+	public static Model LoadAmmoModel( string path )
+	{
+		var model = LoadDefinitionModel( path );
+		if ( model is null ) model = LoadDefinitionModel( DefaultAmmo );
+		return model;
+	}
+
+	/// <summary>
+	/// The path when it names one of our files with the right extension, otherwise the default.
+	/// Fixes settings saved by older versions (Thruster .tdef paths).
+	/// </summary>
+	public static string ValidDefinition( string path, string extension, string fallback )
+	{
+		if ( string.IsNullOrWhiteSpace( path ) ) return fallback;
+		if ( !path.EndsWith( extension, StringComparison.OrdinalIgnoreCase ) ) return fallback;
+		return path;
+	}
+
+	/// <summary>
+	/// The custom cannon model when one is set, otherwise the chosen cannon body.
+	/// </summary>
+	public static async Task<Model> ResolveBodyModelAsync( string body, string custom )
+	{
+		if ( !string.IsNullOrWhiteSpace( custom ) )
+		{
+			var customModel = await LoadModelAsync( custom );
+			if ( customModel is not null ) return customModel;
+		}
+
+		return LoadBodyModel( body );
+	}
+
+	/// <summary>
+	/// The custom ammunition model when one is set, otherwise the chosen ammunition.
+	/// </summary>
+	public static async Task<Model> ResolveAmmoModelAsync( string body, string custom )
+	{
+		if ( !string.IsNullOrWhiteSpace( custom ) )
+		{
+			var customModel = await LoadModelAsync( custom );
+			if ( customModel is not null ) return customModel;
+		}
+
+		return LoadAmmoModel( body );
 	}
 
 	/// <summary>

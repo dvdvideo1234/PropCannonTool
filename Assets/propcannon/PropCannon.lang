@@ -66,14 +66,14 @@
     "tr": "Patlayıcı"
   },
   "setting.cannon_model": {
-    "en": "Cannon model",
-    "bg": "Модел на оръдието",
-    "tr": "Top modeli"
+    "en": "Custom cannon model",
+    "bg": "Собствен модел на оръдието",
+    "tr": "Özel top modeli"
   },
   "setting.cannon_model.description": {
-    "en": "Model path or cloud ident of the cannon. Easiest: Shift + right click a prop with the tool",
-    "bg": "Път към модела или облачен идентификатор на оръдието. Най-лесно: Shift + десен бутон върху предмет с инструмента",
-    "tr": "Topun model yolu veya bulut kimliği. En kolayı: araçla bir nesneye Shift + sağ tıklayın"
+    "en": "Overrides the list. Shift + right click a prop to fill it, pick from the list to clear it",
+    "bg": "Има предимство пред списъка. Shift + десен бутон върху предмет го попълва, избор от списъка го изчиства",
+    "tr": "Listeyi geçersiz kılar. Doldurmak için bir nesneye Shift + sağ tıklayın, temizlemek için listeden seçin"
   },
   "setting.axis_size": {
     "en": "Axis size",
@@ -156,14 +156,14 @@
     "tr": "Top ateşlendiğinde gösterilen efekt"
   },
   "setting.ammo_model": {
-    "en": "Ammunition model",
-    "bg": "Модел на боеприпаса",
-    "tr": "Cephane modeli"
+    "en": "Custom ammunition model",
+    "bg": "Собствен модел на боеприпаса",
+    "tr": "Özel cephane modeli"
   },
   "setting.ammo_model.description": {
-    "en": "Model path or cloud ident of the ammunition. Easiest: right click a prop with the tool",
-    "bg": "Път към модела или облачен идентификатор на боеприпаса. Най-лесно: десен бутон върху предмет с инструмента",
-    "tr": "Cephanenin model yolu veya bulut kimliği. En kolayı: araçla bir nesneye sağ tıklayın"
+    "en": "Overrides the list. Right click a prop to fill it, pick from the list to clear it",
+    "bg": "Има предимство пред списъка. Десен бутон върху предмет го попълва, избор от списъка го изчиства",
+    "tr": "Listeyi geçersiz kılar. Doldurmak için bir nesneye sağ tıklayın, temizlemek için listeden seçin"
   },
   "setting.ammo_mass": {
     "en": "Ammo mass",
@@ -274,5 +274,25 @@
     "en": "Optional prefab fired instead of the ammunition model",
     "bg": "Незадължителен префаб който се изстрелва вместо модела на боеприпаса",
     "tr": "Cephane modeli yerine ateşlenen isteğe bağlı prefab"
+  },
+  "setting.cannon_body": {
+    "en": "Cannon body",
+    "bg": "Тяло на оръдието",
+    "tr": "Top gövdesi"
+  },
+  "setting.cannon_body.description": {
+    "en": "Pick the cannon's model from the list. Used when no custom model is set",
+    "bg": "Изберете модела на оръдието от списъка. Използва се когато няма зададен собствен модел",
+    "tr": "Topun modelini listeden seçin. Özel model ayarlanmadığında kullanılır"
+  },
+  "setting.ammo_body": {
+    "en": "Ammunition body",
+    "bg": "Тяло на боеприпаса",
+    "tr": "Cephane gövdesi"
+  },
+  "setting.ammo_body.description": {
+    "en": "Pick the ammunition model from the list. Used when no custom model is set",
+    "bg": "Изберете модела на боеприпаса от списъка. Използва се когато няма зададен собствен модел",
+    "tr": "Cephane modelini listeden seçin. Özel model ayarlanmadığında kullanılır"
   }
 }

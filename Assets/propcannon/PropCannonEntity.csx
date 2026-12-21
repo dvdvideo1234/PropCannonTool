@@ -35,8 +35,11 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 	[Property, ClientEditable, ResourceSelect( Extension = "prefab", Popup = true ), Title( "#propcannon.setting.effect" ), Description( "#propcannon.setting.effect.description" ), Group( "#propcannon.group.firing" ), Order( 0 )]
 	public string FireEffect { get; set; } = "prefabs/weapon_effects/shotgun_muzzleflash.prefab";
 
+	[Property, ClientEditable, ResourceSelect( Extension = "pcammo" ), Title( "#propcannon.setting.ammo_body" ), Description( "#propcannon.setting.ammo_body.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
+	public string AmmoBody { get; set; } = "propcannon/ammo/watermelon.pcammo";
+
 	[Property, ClientEditable, Title( "#propcannon.setting.ammo_model" ), Description( "#propcannon.setting.ammo_model.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
-	public string AmmoModel { get; set; } = "models/sbox/home/watermelon/watermelon.vmdl";
+	public string AmmoModel { get; set; } = "";
 
 	[Property, ClientEditable, ResourceSelect( Extension = "prefab", Popup = true ), Title( "#propcannon.setting.ammo_prefab" ), Description( "#propcannon.setting.ammo_prefab.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
 	public string AmmoPrefab { get; set; }
@@ -195,10 +198,11 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 
 	void ReloadAmmoIfChanged()
 	{
-		if ( _loadedAmmoPath != AmmoModel )
+		var ammoKey = AmmoBody + "|" + AmmoModel;
+		if ( _loadedAmmoPath != ammoKey )
 		{
-			_loadedAmmoPath = AmmoModel;
-			_ = LoadAmmoModel( AmmoModel );
+			_loadedAmmoPath = ammoKey;
+			_ = LoadAmmoModel( ammoKey, AmmoBody, AmmoModel );
 		}
 
 		if ( _loadedPrefabPath != AmmoPrefab )
@@ -208,10 +212,10 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 		}
 	}
 
-	async Task LoadAmmoModel( string path )
+	async Task LoadAmmoModel( string key, string body, string custom )
 	{
-		var model = await PropCannonConfig.LoadModelAsync( path );
-		if ( _loadedAmmoPath == path ) _ammoModel = model;
+		var model = await PropCannonConfig.ResolveAmmoModelAsync( body, custom );
+		if ( _loadedAmmoPath == key ) _ammoModel = model;
 	}
 
 	/// <summary>
