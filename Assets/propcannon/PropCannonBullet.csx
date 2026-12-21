@@ -44,7 +44,14 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 	TimeSince _sinceLaunch;
 	TimeSince _sinceSpawn;
 	Vector3 _lastError;
-	readonly List<Collider> _touching = new();
+	Vector3 _lastVelocity;
+	bool _hasLastVelocity;
+
+	/// <summary>
+	/// A change in speed (units per second) within one physics step larger than this counts as a hit.
+	/// Gravity alone changes it by about 13 per step, a real impact by hundreds.
+	/// </summary>
+	const float ImpactSpeedChange = 80f;
 
 	/// <summary>
 	/// The physics bodies of the bullet. One for a simple prop; one per part for a model with
@@ -134,6 +141,7 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 
 			_launched = true;
 			_sinceLaunch = 0;
+			_hasLastVelocity = false;
 			return;
 		}
 
@@ -149,7 +157,7 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 		}
 
 		// GMod: ENT.Touch / ENT.PhysicsCollide - "even a tiny flinch can set it off"
-		if ( Explosive && _sinceLaunch > 0.05f && TouchesSomething() )
+		if ( Explosive && _sinceLaunch > 0.05f && HitSomething( body ) )
 		{
 			Explode();
 			return;
@@ -177,29 +185,28 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 
 	void OnPropBroken() => TryExplode();
 
-	bool TouchesSomething()
+	/// <summary>
+	/// Did the bullet hit something this step? Scripts can't listen for collisions
+	/// (ICollisionListener), and Rigidbody.GetTouching only reports triggers, so a hit is
+	/// found by a sudden change in velocity: the bullet was stopped or knocked aside.
+	/// That covers the ground, walls, props, and blasts from other bullets.
+	/// </summary>
+	bool HitSomething( Rigidbody body )
 	{
-		foreach ( var body in _bodies )
+		if ( !body.IsValid() ) return false;
+
+		var velocity = body.Velocity;
+
+		if ( !_hasLastVelocity )
 		{
-			if ( !body.IsValid() ) continue;
-
-			_touching.Clear();
-			body.GetTouching( _touching );
-
-			foreach ( var collider in _touching )
-			{
-				if ( !collider.IsValid() || collider.IsTrigger ) continue;
-
-				// Its own other parts and the cannon don't count
-				var root = collider.GameObject.Root;
-				if ( root == GameObject.Root ) continue;
-				if ( Cannon.IsValid() && root == Cannon.Root ) continue;
-
-				return true;
-			}
+			_lastVelocity = velocity;
+			_hasLastVelocity = true;
+			return false;
 		}
 
-		return false;
+		var change = (velocity - _lastVelocity).Length;
+		_lastVelocity = velocity;
+		return change > ImpactSpeedChange;
 	}
 
 	/// <summary>
