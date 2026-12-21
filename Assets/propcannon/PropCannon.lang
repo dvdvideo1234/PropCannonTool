@@ -271,9 +271,9 @@
     "tr": "Cephane prefabı"
   },
   "setting.ammo_prefab.description": {
-    "en": "Optional prefab fired instead of the ammunition model",
-    "bg": "Незадължителен префаб който се изстрелва вместо модела на боеприпаса",
-    "tr": "Cephane modeli yerine ateşlenen isteğe bağlı prefab"
+    "en": "Optional prefab fired instead of the ammunition model. Picking from the list clears it",
+    "bg": "Незадължителен префаб който се изстрелва вместо модела на боеприпаса. Изборът от списъка го изчиства",
+    "tr": "Cephane modeli yerine ateşlenen isteğe bağlı prefab. Listeden seçim yapmak onu temizler"
   },
   "setting.cannon_body": {
     "en": "Cannon body",
