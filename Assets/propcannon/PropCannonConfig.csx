@@ -58,28 +58,57 @@ public sealed class PropCannonConfig
 	/// <remarks>
 	/// Scripts can declare these resource types (so the editor and the grids know them), but the
 	/// game loads resource files before scripts compile, so GameResource.Load returns nothing.
-	/// Reading the file as JSON works.
+	/// So the file is read as text instead. In the editor the source file (JSON) is there. A
+	/// published addon only ships the compiled file (path + "_c"), which still holds the same JSON
+	/// as plain UTF-8 text, so the "Model" value is found by a text search that works on both.
 	/// </remarks>
 	public static Model LoadDefinitionModel( string path )
 	{
 		if ( string.IsNullOrWhiteSpace( path ) ) return null;
-		if ( !FileSystem.Mounted.FileExists( path ) ) return null;
 
-		var text = FileSystem.Mounted.ReadAllText( path );
-		if ( string.IsNullOrEmpty( text ) ) return null;
-
-		var json = Json.ParseToJsonObject( text );
-		if ( json is null ) return null;
-
-		var node = json["Model"];
-		if ( node is null ) return null;
-
-		var modelPath = node.ToString();
+		var modelPath = FindModelPath( ReadDefinitionText( path ) );
 		if ( string.IsNullOrWhiteSpace( modelPath ) ) return null;
 
 		var model = Model.Load( modelPath );
 		if ( model is null || model.IsError ) return null;
 		return model;
+	}
+
+	/// <summary>
+	/// The text of the source file when it exists (editor), otherwise of the compiled one (published).
+	/// </summary>
+	static string ReadDefinitionText( string path )
+	{
+		if ( FileSystem.Mounted.FileExists( path ) )
+			return FileSystem.Mounted.ReadAllText( path );
+
+		var compiled = path + "_c";
+		if ( FileSystem.Mounted.FileExists( compiled ) )
+			return FileSystem.Mounted.ReadAllText( compiled );
+
+		return null;
+	}
+
+	/// <summary>
+	/// Finds the value of "Model": "..." by plain text search, so it also works inside a compiled file.
+	/// </summary>
+	static string FindModelPath( string text )
+	{
+		if ( string.IsNullOrEmpty( text ) ) return null;
+
+		var key = text.IndexOf( "\"Model\"" );
+		if ( key < 0 ) return null;
+
+		var colon = text.IndexOf( ':', key );
+		if ( colon < 0 ) return null;
+
+		var start = text.IndexOf( '"', colon + 1 );
+		if ( start < 0 ) return null;
+
+		var end = text.IndexOf( '"', start + 1 );
+		if ( end < 0 ) return null;
+
+		return text.Substring( start + 1, end - start - 1 );
 	}
 
 	/// <summary>
