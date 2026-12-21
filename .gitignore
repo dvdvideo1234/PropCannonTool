@@ -1,0 +1,5 @@
+# Files the s&box editor generates
+*_c
+*.meta
+*.slnx
+.sbox/
