@@ -5,7 +5,7 @@
   "Ident": "propcannon",
   "Schema": 1,
   "IncludeSourceFiles": false,
-  "Resources": null,
+  "Resources": "propcannon/*.csx\npropcannon/*.lang\npropcannon/cannons/*.pccannon\npropcannon/ammo/*.pcammo",
   "PackageReferences": [],
   "EditorReferences": null,
   "Mounts": null,
