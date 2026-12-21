@@ -49,6 +49,9 @@ public sealed class PropCannonTool : ToolMode
 	[Property, ResourceSelect( Extension = "prefab", Popup = true ), Title( "#propcannon.setting.effect" ), Description( "#propcannon.setting.effect.description" ), Group( "#propcannon.group.firing" ), Order( 0 )]
 	public string FireEffect { get; set; } = "prefabs/weapon_effects/shotgun_muzzleflash.prefab";
 
+	[Property, ResourceSelect( Extension = "sound", Popup = true ), Title( "#propcannon.setting.sound" ), Description( "#propcannon.setting.sound.description" ), Group( "#propcannon.group.firing" ), Order( 0 )]
+	public string FireSound { get; set; } = "weapons/rpg/sounds/rpg_shoot.sound";
+
 	[Property, ResourceSelect( Extension = "pcammo" ), Title( "#propcannon.setting.ammo_body" ), Description( "#propcannon.setting.ammo_body.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
 	public string AmmoBody { get; set; } = "propcannon/ammo/watermelon.pcammo";
 

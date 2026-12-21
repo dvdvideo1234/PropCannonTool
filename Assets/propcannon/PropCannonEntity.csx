@@ -35,6 +35,13 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 	[Property, ClientEditable, ResourceSelect( Extension = "prefab", Popup = true ), Title( "#propcannon.setting.effect" ), Description( "#propcannon.setting.effect.description" ), Group( "#propcannon.group.firing" ), Order( 0 )]
 	public string FireEffect { get; set; } = "prefabs/weapon_effects/shotgun_muzzleflash.prefab";
 
+	/// <summary>
+	/// The sound played when the cannon fires. In GMod the "Explosion" effect played its own sound;
+	/// s&box effects mostly don't, so the sound is its own setting.
+	/// </summary>
+	[Property, ClientEditable, ResourceSelect( Extension = "sound", Popup = true ), Title( "#propcannon.setting.sound" ), Description( "#propcannon.setting.sound.description" ), Group( "#propcannon.group.firing" ), Order( 0 )]
+	public string FireSound { get; set; } = "weapons/rpg/sounds/rpg_shoot.sound";
+
 	[Property, ClientEditable, ResourceSelect( Extension = "pcammo" ), Title( "#propcannon.setting.ammo_body" ), Description( "#propcannon.setting.ammo_body.description" ), Group( "#propcannon.group.ammo" ), Order( 1 )]
 	public string AmmoBody { get; set; } = "propcannon/ammo/watermelon.pcammo";
 
@@ -389,6 +396,9 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 		if ( !string.IsNullOrEmpty( FireEffect ) && FireEffect != "none" )
 			PlayFireEffect( FireEffect, center + dir * cannonRadius, Rotation.LookAt( dir ) );
 
+		if ( !string.IsNullOrEmpty( FireSound ) && FireSound != "none" )
+			PlayFireSound( FireSound, center + dir * cannonRadius );
+
 		Fired.Emit( this );
 	}
 
@@ -399,6 +409,15 @@ public sealed class PropCannonEntity : Component, IPlayerControllable
 		if ( !settings.IsValid() ) return server;
 		if ( !settings.EnableAlign ) return 0f;
 		return settings.AlignOverride > 0 ? settings.AlignOverride.Clamp( 0f, 50f ) : server;
+	}
+
+	/// <summary>
+	/// Plays the firing sound on every client.
+	/// </summary>
+	[Rpc.Broadcast( NetFlags.HostOnly )]
+	void PlayFireSound( string path, Vector3 position )
+	{
+		Sound.Play( path, position );
 	}
 
 	/// <summary>

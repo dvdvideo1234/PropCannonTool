@@ -294,5 +294,15 @@
     "en": "Pick the ammunition model from the list. Used when no custom model is set",
     "bg": "Изберете модела на боеприпаса от списъка. Използва се когато няма зададен собствен модел",
     "tr": "Cephane modelini listeden seçin. Özel model ayarlanmadığında kullanılır"
+  },
+  "setting.sound": {
+    "en": "Firing sound",
+    "bg": "Звук при изстрелване",
+    "tr": "Ateş sesi"
+  },
+  "setting.sound.description": {
+    "en": "The sound played when the cannon fires",
+    "bg": "Звукът който се възпроизвежда когато оръдието изстрелва",
+    "tr": "Top ateşlendiğinde çalınan ses"
   }
 }
