@@ -1,11 +1,19 @@
 # PropCannonTool for s&box
 
+![PropCannonTool][ref-screen]
+
+[![][ref-ws-down]][ref-ws] [![][ref-ws-date]][ref-ws-updt]
+
 A port of [PropCannonTool](https://github.com/dvdvideo1234/PropCannonTool) (Garry's Mod, original by Lexi,
 GM13 port by dvd_video) to the official **Sandbox** game mode of s&box.
 
 It is a Sandbox *addon* (`"Type": "addon"`, `"ParentPackage": "facepunch.sandbox"`). Sandbox addons can't
 ship a `Code/` folder, so the logic lives in `.csx` scripts under `Assets/`, the same way Facepunch's own
 DecalTool and the "Sandbox Game Addon" template do it.
+
+[![](http://img.youtube.com/vi/sQniybEw91I/1.jpg)](http://www.youtube.com/watch?v=sQniybEw91I "")
+[![](http://img.youtube.com/vi/sQniybEw91I/2.jpg)](http://www.youtube.com/watch?v=sQniybEw91I "")
+[![](http://img.youtube.com/vi/sQniybEw91I/3.jpg)](http://www.youtube.com/watch?v=sQniybEw91I "")
 
 ## Files
 
@@ -17,7 +25,7 @@ DecalTool and the "Sandbox Game Addon" template do it.
 | `Assets/propcannon/PropCannonConfig.csx` | `autorun/pcannonlib.lua` | Server limits (convars) and helpers |
 | `Assets/propcannon/PropCannon.lang` | `resource/localization/*` | English, Bulgarian and Turkish text |
 
-## Install / test
+## Install / Test
 
 1. Open the s&box editor, **Open Project** and pick `propcannon.sbproj`. It starts in
    `scenes/testing_scene.scene` (the test map from Facepunch's *Sandbox Game Addon* template).
@@ -51,7 +59,7 @@ New: **Ammo prefab** lets you fire any `.prefab` (for example a scripted entity'
 
 All cannon settings can also be edited later from the Inspector, since they are `ClientEditable`.
 
-### Limits (replaces `propcannon_max*` convars)
+## Limits (replaces `propcannon_max*` convars)
 
 Sandbox addon scripts can't declare ConVars (a script with `[ConVar]` stops every script loading),
 so the limits are constants at the top of `PropCannonConfig.csx`: max cannons per player (10),
@@ -99,3 +107,9 @@ interfaces, so there is no arming hook. A prefab can arm itself in its own `OnSt
 * No duplicator code is needed: the Sandbox duplicator and saves store the component's properties.
 * `ResourceLibrary` is unavailable to scripts at run time, so prefabs are loaded with `GameObject.GetPrefab`.
 * The Sandbox resource picker can't list models (its cloud search asks for `type:vmdl`, but cloud models are `type:model`), so model fields are plain text boxes. Pick models with right click / Shift + right click.
+
+[ref-ws-down]: https://img.shields.io/steam/downloads/3860402557
+[ref-ws]: https://steamcommunity.com/sharedfiles/filedetails/?id=3860402557
+[ref-ws-date]: https://img.shields.io/steam/update-date/3860402557
+[ref-ws-updt]: https://steamcommunity.com/sharedfiles/filedetails/changelog/3860402557
+[ref-screen]: https://raw.githubusercontent.com/dvdvideo1234/PropCannonTool/refs/heads/S%26Box/tools/pictures/screenshot.jpg
