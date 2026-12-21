@@ -87,7 +87,7 @@ interfaces, so there is no arming hook. A prefab can arm itself in its own `OnSt
 
 ## Known differences / not yet tested in game
 
-* Addon scripts are limited. Tested in the editor: `[ConVar]` and `[Alias]` stop **all** scripts loading,
+* Addon scripts are limited. Tested in the editor: `[ConVar]`, `[Alias]` and `Flags = ...` on `[AssetType]` stop **all** scripts loading,
   and `EntityPlacementTool<T>`, script interfaces, `IDamageable`, `ICollisionListener`, tuples, `Math.*`
   and `try/catch` make a script silently not load. None of these are used. Contact is detected by polling
   `Rigidbody.GetTouching`, damage through `Prop.OnPropTakeDamage` / `OnPropBreak`.
