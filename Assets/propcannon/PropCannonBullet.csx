@@ -42,8 +42,21 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 	Vector3 _launchImpulse;
 	float _launchMass;
 	TimeSince _sinceLaunch;
+	TimeSince _sinceSpawn;
 	Vector3 _lastError;
 	readonly List<Collider> _touching = new();
+
+	/// <summary>
+	/// The physics bodies of the bullet. One for a simple prop; one per part for a model with
+	/// several physics parts (like the toilet and its lid), which Prop gives a ModelPhysics.
+	/// </summary>
+	readonly List<Rigidbody> _bodies = new();
+
+	/// <summary>
+	/// Seconds to wait for physics bodies before the bullet counts as launched anyway, so its
+	/// lifetime still runs and it can't hang in the air forever.
+	/// </summary>
+	const float LaunchTimeout = 1f;
 
 	/// <summary>
 	/// Sets the velocity, impulse and mass applied on the first physics step, once the body exists.
@@ -55,6 +68,48 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 		_launchMass = mass;
 		_launched = false;
 		_sinceLaunch = 0;
+		_sinceSpawn = 0;
+	}
+
+	/// <summary>
+	/// Finds the bullet's bodies: its own Rigidbody, or every part body of a ModelPhysics.
+	/// </summary>
+	void FindBodies()
+	{
+		_bodies.Clear();
+
+		var single = GetComponent<Rigidbody>();
+		if ( single.IsValid() )
+		{
+			_bodies.Add( single );
+			return;
+		}
+
+		var physics = GetComponent<ModelPhysics>();
+		if ( !physics.IsValid() || physics.Bodies is null ) return;
+
+		foreach ( var part in physics.Bodies )
+		{
+			if ( part.Component.IsValid() ) _bodies.Add( part.Component );
+		}
+	}
+
+	/// <summary>
+	/// Sets mass and velocity on every body. The impulse and mass are shared out by each part's
+	/// own mass, so all parts leave with the same speed.
+	/// </summary>
+	void ApplyLaunch()
+	{
+		var total = 0f;
+		foreach ( var body in _bodies ) total += MathF.Max( body.Mass, 0.001f );
+
+		foreach ( var body in _bodies )
+		{
+			var share = MathF.Max( body.Mass, 0.001f ) / total;
+			if ( _launchMass > 0 ) body.MassOverride = _launchMass * share;
+			body.Velocity = _launchVelocity;
+			body.ApplyImpulse( _launchImpulse * share );
+		}
 	}
 
 	protected override void OnFixedUpdate()
@@ -63,19 +118,28 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 
 		HookPropEvents();
 
-		var body = GetComponent<Rigidbody>();
-
 		if ( !_launched )
 		{
-			if ( !body.IsValid() ) return;
+			FindBodies();
 
-			if ( _launchMass > 0 ) body.MassOverride = _launchMass;
-			body.Velocity = _launchVelocity;
-			body.ApplyImpulse( _launchImpulse );
+			if ( _bodies.Count == 0 )
+			{
+				// No physics yet: keep waiting a little, then give up so the lifetime runs
+				if ( _sinceSpawn < LaunchTimeout ) return;
+			}
+			else
+			{
+				ApplyLaunch();
+			}
+
 			_launched = true;
 			_sinceLaunch = 0;
 			return;
 		}
+
+		// Parts can be removed (broken off), so look again each step
+		FindBodies();
+		var body = _bodies.Count > 0 ? _bodies[0] : null;
 
 		// GMod: ENT:BulletTime
 		if ( Lifetime > 0 && _sinceLaunch > Lifetime )
@@ -85,7 +149,7 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 		}
 
 		// GMod: ENT.Touch / ENT.PhysicsCollide - "even a tiny flinch can set it off"
-		if ( Explosive && _sinceLaunch > 0.05f && TouchesSomething( body ) )
+		if ( Explosive && _sinceLaunch > 0.05f && TouchesSomething() )
 		{
 			Explode();
 			return;
@@ -113,22 +177,26 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 
 	void OnPropBroken() => TryExplode();
 
-	bool TouchesSomething( Rigidbody body )
+	bool TouchesSomething()
 	{
-		if ( !body.IsValid() ) return false;
-
-		_touching.Clear();
-		body.GetTouching( _touching );
-
-		foreach ( var collider in _touching )
+		foreach ( var body in _bodies )
 		{
-			if ( !collider.IsValid() || collider.IsTrigger ) continue;
+			if ( !body.IsValid() ) continue;
 
-			var root = collider.GameObject.Root;
-			if ( root == GameObject.Root ) continue;
-			if ( Cannon.IsValid() && root == Cannon.Root ) continue;
+			_touching.Clear();
+			body.GetTouching( _touching );
 
-			return true;
+			foreach ( var collider in _touching )
+			{
+				if ( !collider.IsValid() || collider.IsTrigger ) continue;
+
+				// Its own other parts and the cannon don't count
+				var root = collider.GameObject.Root;
+				if ( root == GameObject.Root ) continue;
+				if ( Cannon.IsValid() && root == Cannon.Root ) continue;
+
+				return true;
+			}
 		}
 
 		return false;
@@ -136,6 +204,7 @@ public sealed class PropCannonBullet : Component, Component.IPressable
 
 	/// <summary>
 	/// Turns the bullet so its aim axis follows its velocity. GMod: ENT:BulletAlign.
+	/// For a bullet with several parts, only the first part is turned.
 	/// </summary>
 	void AlignWithVelocity( Rigidbody body )
 	{
